@@ -606,6 +606,7 @@ export type Presentation = {
     title: Line
     meta: Line[]
     turn?: Line
+    motion?: Line
     last?: {
       who: Line
       words: Line
@@ -943,6 +944,12 @@ export type Snapshot = {
     new: string[]
     yours: string[]
     theirs: string[]
+    threads?: {
+      new: LaneThread[]
+      yours: LaneThread[]
+      theirs: LaneThread[]
+    }
+    opens?: "motion" | "new" | (string & {})
   }
   pending: Card[]
   later: Card[]
@@ -971,6 +978,12 @@ export type Snapshot = {
   newRepliesLabel?: Line
   newRepliesRegion?: Line
   newRepliesUnread?: Line
+}
+
+export type LaneThread = {
+  id: string
+  cards: number
+  more: number
 }
 
 export type Area = {
