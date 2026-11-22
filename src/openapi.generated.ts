@@ -132,7 +132,7 @@ export type Card = {
   threadId?: string
   follows?: string
   highStakes: boolean
-  actions: ("answer" | "undo" | "reply" | "later" | "back" | "delegate" | "take_back" | "tick" | (string & {}))[]
+  actions: ("answer" | "undo" | "reply" | "later" | "back" | "delegate" | "take_back" | "tick" | "finish" | (string & {}))[]
   area: {
     id: string
     name: string
@@ -316,6 +316,8 @@ export type Card = {
   newReply?: NewReply
   lane?: "new" | "motion" | "later" | "done" | (string & {})
   section?: "yours" | "theirs" | (string & {})
+  settled?: "words"
+  filedAt?: string
   unread?: true
   partial?: true
   presentation?: Presentation
@@ -352,6 +354,7 @@ export type Answer = {
   handled?: "self" | "leave" | (string & {})
   notSent?: true
   notNeeded?: true
+  closed?: true
   by?: "you" | "go-between" | "helper" | "teammate" | (string & {})
   helper?: {
     name: string
@@ -1085,6 +1088,22 @@ export type CardBack = {
   toast?: Toast
 }
 
+export type UndoResponse = {
+  id: string
+  status: "pending" | "snoozed" | "delegated" | "answered" | "resolved" | "expired" | "cancelled" | (string & {})
+  version: number
+  toast?: Toast
+}
+
+export type FinishResponse = {
+  id: string
+  how: "filed" | "closed" | (string & {})
+  status: "answered" | "resolved" | "expired" | "cancelled" | (string & {})
+  version: number
+  undoUntil: string
+  toast?: Toast
+}
+
 export type MessageResponse = {
   id: string
   messageId: string
@@ -1381,6 +1400,10 @@ export type AnswerRequest = {
 
 export type UndoRequest = {
   askId?: string
+}
+
+export type FinishRequest = {
+  version: number
 }
 
 export type MessageRequest = {

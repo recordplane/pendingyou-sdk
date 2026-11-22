@@ -41,6 +41,7 @@ import type {
   ShowList,
   ShowsQuery,
   Snapshot,
+  UndoResponse,
 } from './openapi.generated.ts'
 import { type FollowShowsOptions, followShowsWith, type ShowsOptions, showFeed } from './shows.ts'
 import type { Credentials, Store } from './store.ts'
@@ -97,7 +98,7 @@ export interface Client {
      * Take this app's answer back in its 5 seconds (cards:answer). `askId`: its answer to the card's question (an ask,
      * a helper's to-do among them), not to the card.
      */
-    undo(id: string, options?: { idempotencyKey?: string; askId?: string }): Promise<CardBack>
+    undo(id: string, options?: { idempotencyKey?: string; askId?: string }): Promise<UndoResponse>
     /** Words to the assistant that asked (cards:reply). */
     reply(
       id: string,
@@ -372,7 +373,7 @@ export function createClient(options: ClientOptions): Client {
           ...keyed(opts?.idempotencyKey),
         }),
       undo: (id, opts) =>
-        request<CardBack>('POST', path(id, 'undo'), {
+        request<UndoResponse>('POST', path(id, 'undo'), {
           body: opts?.askId ? { askId: opts.askId } : {},
           ...keyed(opts?.idempotencyKey),
         }),
