@@ -985,6 +985,7 @@ export type Snapshot = {
       new: LaneThread[]
       yours: LaneThread[]
       theirs: LaneThread[]
+      later?: LaneThread[]
     }
     opens?: "motion" | "new" | (string & {})
   }
@@ -1006,6 +1007,7 @@ export type Snapshot = {
     newThreads?: number
     yoursThreads?: number
     theirsThreads?: number
+    laterThreads?: number
   }
   areas: Area[]
   groups: AreaGroup[]
@@ -1021,6 +1023,8 @@ export type LaneThread = {
   id: string
   cards: number
   more: number
+  questions?: Line
+  back?: Line
 }
 
 export type Area = {
@@ -1120,6 +1124,10 @@ export type CardBack = {
   status: "pending"
   version: number
   toast?: Toast
+  others?: {
+    id: string
+    version: number
+  }[]
 }
 
 export type UndoResponse = {
@@ -1452,7 +1460,9 @@ export type LaterRequest = {
   timeZone?: string
 }
 
-export type BackRequest = Record<string, never>
+export type BackRequest = {
+  thread?: boolean
+}
 
 export type DelegateRequest = {
   to: {
